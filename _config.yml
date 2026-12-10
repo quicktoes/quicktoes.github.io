@@ -21,3 +21,5 @@ header_pages:
 
 plugins:
   - jekyll-feed
+
+highlighter: rouge
