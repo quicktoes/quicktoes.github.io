@@ -1,0 +1,25 @@
+
+title: "Quicktoes"
+description: "Hi, so this is my blog site where i post some interesting useful things i find"
+
+theme: minima
+
+url: "https://quicktoes.github.io"
+baseurl: ""
+
+author:
+  name: "Quicktoes"
+
+email: ""
+github_username: quicktoes
+
+markdown: kramdown
+permalink: /:categories/:title/
+
+show_excerpts: true
+
+header_pages:
+  - about.md
+
+plugins:
+  - jekyll-feed
