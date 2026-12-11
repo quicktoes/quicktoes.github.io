@@ -9,7 +9,9 @@ layout: post
 date: 2026-12-11
 categories:
   - leetcode
+math: true
 ---
+
 [Link](https://leetcode.com/problems/maximum-billboard-revenue/description/)
 
 You are given a **strictly increasing** integer array `positions`, where `positions[i]` is the location of city `i` on a straight line, and an integer array `revenue`, where `revenue[i]` is the revenue from a normal billboard at city `i`.
@@ -34,8 +36,8 @@ Return the **maximum** total revenue.
 
 - Build a digital billboard at `positions[2] = 9`, earning `boost * revenue[2] = 2 * 4 = 8`.
 - Every other billboard must be at least `2 * gap = 8` away from it:
-    - `positions[2] - positions[1] = 9 - 5 = 4`, which is less than 8, so this city is not used.
-    - `positions[2] - positions[0] = 9 - 1 = 8`, which is allowed.
+  - `positions[2] - positions[1] = 9 - 5 = 4`, which is less than 8, so this city is not used.
+  - `positions[2] - positions[0] = 9 - 1 = 8`, which is allowed.
 - Build a normal billboard at `positions[0] = 1`, earning `revenue[0] = 2`.
 - Total is `8 + 2 = 10`.
 
@@ -72,6 +74,7 @@ dp[i-1][2] \\\\
 \text{boost} \cdot \text{revenue}[i] + dp[p2][0]
 \end{cases}
 $$
+
 ## Code
 
 ```python
@@ -86,15 +89,15 @@ any 2 billboards must be gap units apart
 atmost one digital board => boost * revenue[i]
 and must maintain 2 * gap from other billboards
 
-maximize total revenue 
+maximize total revenue
 
-claims: 
+claims:
 
 1. higher revenue cities must be filled first => [1,3,5] [2,4,3] gap = 2 => here there is a loss overall by filling higher revenue cities. Therefore rejected
 
-2. idea: 
+2. idea:
 - on standing at the ith position, find out max revenue from [0...i]
-- choices: 
+- choices:
     - skip
     - build normal
     - build digital
@@ -109,20 +112,19 @@ class Solution:
             p1 = bisect_right(positions,positions[i]-gap)-1 # <= val
             p2 = bisect_right(positions,positions[i]-2*gap)-1
             dp[i][0] = max(
-                dp[i-1][0] if i-1>=0 else 0, 
+                dp[i-1][0] if i-1>=0 else 0,
                 revenue[i] + (dp[p1][0] if p1>=0 else 0)
             )
             dp[i][1] = max(
-                dp[i-1][1] if i-1>=0 else 0, 
-                revenue[i] + (dp[p1][1] if p1>=0 else 0), 
+                dp[i-1][1] if i-1>=0 else 0,
+                revenue[i] + (dp[p1][1] if p1>=0 else 0),
                 revenue[i] + (dp[p2][2] if p2>=0 else 0)
             )
             dp[i][2] = max(
-                dp[i-1][2] if i-1>=0 else 0, 
+                dp[i-1][2] if i-1>=0 else 0,
                 boost * revenue[i] + (dp[p2][0] if p2 >=0 else 0)
             )
 
         # print(dp)
         return max(dp[n-1])
 ```
-

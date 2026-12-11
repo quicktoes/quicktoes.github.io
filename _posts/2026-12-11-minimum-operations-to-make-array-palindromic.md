@@ -1,15 +1,14 @@
 ---
-title: LC - 4127. Maximum Billboard Revenue
-tags:
-  - dynamic-programming
-  - arrays
-  - binary-search
-  - prefix
+title: LC - 4136. Minimum Operations to Make Array Palindromic
 layout: post
-date: 2026-12-11
+date: 2025-12-11
 categories:
   - leetcode
-math: true
+tags:
+  - leetcode
+  - dsu
+  - arrays
+  - palindrome
 ---
 
 [Link](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/description/)
