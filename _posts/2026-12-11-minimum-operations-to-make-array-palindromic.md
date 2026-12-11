@@ -1,20 +1,23 @@
 ---
-title: LC - 4136. Minimum Operations to Make Array Palindromic
+title: LC - 4127. Maximum Billboard Revenue
+tags:
+  - dynamic-programming
+  - arrays
+  - binary-search
+  - prefix
 layout: post
-date: 2025-12-11
+date: 2026-12-11
 categories:
   - leetcode
-tags:
-  - leetcode
-  - dsu
-  - arrays
-  - palindrome
+math: true
 ---
+
 [Link](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/description/)
 You are given an integer array `nums`.
 You may perform the following operation **any** number of times, including zero times:
+
 - Choose two integers `x` and `y`, and replace every occurrence of `x` in `nums` with `y`.
-Return the **minimum** number of operations required to transform `nums` into a **palindromic array**.
+  Return the **minimum** number of operations required to transform `nums` into a **palindromic array**.
 
 ### Example
 
@@ -47,9 +50,9 @@ One sequence of operations to transform `nums` into a palindromic array is:
 
 ```python
 '''
-nums 
-op: 
-    x, y 
+nums
+op:
+    x, y
     replace x with y
 min ops req to transform nums to palindromic array
 
@@ -120,4 +123,3 @@ class Solution:
         ans = sum(sz[i]-1 for i in range(1,red_n+1) if par[i]==i)
         return ans
 ```
-
