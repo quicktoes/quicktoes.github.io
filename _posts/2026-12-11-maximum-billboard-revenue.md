@@ -41,7 +41,7 @@ Return the **maximum** total revenue.
 
 ## Approach
 
-Let $dp[i][skip/normal/digital]$ denote the state for which from $[0..i]$ has been processed and is the max revenue
+Let $$dp[i][\text{skip/normal/digital}]$$ denote the state for which from $$[0..i]$$ has been processed and is the max revenue
 
 ### State Transitions
 
@@ -49,8 +49,8 @@ Let $dp[i][skip/normal/digital]$ denote the state for which from $[0..i]$ has be
 
 $$
 dp[i][0] = \max\begin{cases}
-dp[i-1][0] \\
-revenue[i] + dp[p1][0]
+dp[i-1][0] \\\\
+\text{revenue}[i] + dp[p1][0]
 \end{cases}
 $$
 
@@ -58,9 +58,9 @@ $$
 
 $$
 dp[i][1] = \max\begin{cases}
-dp[i-1][1] \\
-revenue[i] + dp[p1][1] \\
-revenue[i] + dp[p2][2]
+dp[i-1][1] \\\\
+\text{revenue}[i] + dp[p1][1] \\\\
+\text{revenue}[i] + dp[p2][2]
 \end{cases}
 $$
 
@@ -68,11 +68,10 @@ $$
 
 $$
 dp[i][2] = \max\begin{cases}
-dp[i-1][2] \\
-boost \cdot revenue[i] + dp[p2][0]
+dp[i-1][2] \\\\
+\text{boost} \cdot \text{revenue}[i] + dp[p2][0]
 \end{cases}
 $$
-
 ## Code
 
 ```python
