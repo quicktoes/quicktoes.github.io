@@ -5,7 +5,7 @@ tags:
   - sorting
 title: ABC 188 - D. Snuke Prime
 layout: post
-date: 2007-12-16
+date: 2026-12-16
 categories:
   - atcoder
 ---
